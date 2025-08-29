@@ -1,23 +1,44 @@
-import logo from './logo.svg';
+import { useState, useEffect } from 'react';
 import './App.css';
+
+const ProgressBar = ({ progress }) => {
+  const [animatedProgress, setAnimatedProgress] = useState(0);
+
+  useEffect(() =>{
+    setTimeout(() => {
+      setAnimatedProgress(progress);
+    },100);
+  },[progress]);
+
+  return (
+    <div className='outer'>
+      <div className='inner' 
+      style={{
+        transform: `translateX(${animatedProgress-100}%)`,
+        color: progress >= 5 ? "white" : "black"
+        }}
+        role='progressbar'
+        aria-valuenow={progress}
+        aria-valuemin="0"
+        aria-valuemax="100"
+        >
+        {progress}%
+      </div>
+    </div>
+  )
+}
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <h1>Progress Bar</h1>
+
+      <ProgressBar progress={5} />
+      <ProgressBar progress={25} />
+      <ProgressBar progress={45} />
+      <ProgressBar progress={70} />
+      <ProgressBar progress={100} />
+
     </div>
   );
 }
